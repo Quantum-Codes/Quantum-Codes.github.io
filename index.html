@@ -221,15 +221,22 @@ section{padding:clamp(3.2rem,8vh,5.5rem) 0}
 .awards h2{color:#fff}
 .awards .sec-head p{color:var(--band-soft)}
 .awards-grid{
-  display:grid;grid-template-columns:repeat(2,1fr);
+  display:grid;
   border-left:1px solid #243237;
 }
+.awards-grid--3{grid-template-columns:repeat(3,1fr)}
+.awards-grid--2{grid-template-columns:repeat(2,1fr)}
 .award{
   border-right:1px solid #243237;
-  border-bottom:1px solid #243237;
   padding:2.6rem clamp(1.4rem,3vw,2.2rem) 2.9rem;
 }
-.award:nth-child(3),.award:nth-child(4){border-bottom:none}
+.award-tier{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--band-soft);display:flex;align-items:center;gap:.9rem;
+  margin:2.6rem 0 .95rem;
+}
+.award-tier:first-of-type{margin-top:0}
+.award-tier::after{content:"";flex:1;height:1px;background:#243237}
 .award .place{
   font-stretch:125%;font-weight:800;letter-spacing:-.02em;
   font-size:clamp(3rem,7vw,4.8rem);line-height:.95;
@@ -243,10 +250,15 @@ section{padding:clamp(3.2rem,8vh,5.5rem) 0}
 }
 .award .ev{font-weight:600;margin-top:.85rem;line-height:1.35;color:#fff}
 .award .ctx{font-size:.88rem;color:var(--band-soft);margin-top:.3rem;line-height:1.45}
+@media (max-width:640px){
+  .awards-grid--3{grid-template-columns:1fr}
+  .awards-grid--3 .award{border-right:none;border-bottom:1px solid #243237}
+  .awards-grid--3 .award:last-child{border-bottom:none}
+}
 @media (max-width:480px){
-  .awards-grid{grid-template-columns:1fr}
-  .award{border-bottom:1px solid #243237 !important;border-right:none}
-  .award:last-child{border-bottom:none !important}
+  .awards-grid--2{grid-template-columns:1fr}
+  .awards-grid--2 .award{border-right:none;border-bottom:1px solid #243237}
+  .awards-grid--2 .award:last-child{border-bottom:none}
 }
 
 /* ============ projects ============ */
@@ -555,33 +567,45 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <div class="sec-head reveal">
       <p class="tag"><span class="dot">02</span> Results</p>
-      <h2>Four national placements.</h2>
-      <p>Across systems, RAG, and applied-AI competitions.</p>
+      <h2>Five competition placements.</h2>
+      <p>Three national, two intra-college — across systems, RAG, and applied-AI builds.</p>
     </div>
-    <div class="awards-grid reveal">
-      <div class="award">
-        <div class="place">2nd</div>
-        <div class="of">of 1,815 teams</div>
-        <div class="ev">Pathway Hackathon, IIT&nbsp;Ropar</div>
-        <div class="ctx">Real-time RAG research assistant</div>
+    <div class="reveal">
+      <p class="award-tier">National</p>
+      <div class="awards-grid awards-grid--3">
+        <div class="award">
+          <div class="place">2nd</div>
+          <div class="of">of 1,815 teams</div>
+          <div class="ev">Pathway Hackathon, IIT&nbsp;Ropar</div>
+          <div class="ctx">Real-time RAG research assistant</div>
+        </div>
+        <div class="award">
+          <div class="place">5th</div>
+          <div class="of">of 23 IITs</div>
+          <div class="ev">Inter IIT Tech Meet 14.0</div>
+          <div class="ctx">Vigil360 — real-time KYC pipeline</div>
+        </div>
+        <div class="award">
+          <div class="place">5th</div>
+          <div class="of">of 400+ teams</div>
+          <div class="ev">Orion Astrathon, IIT&nbsp;Mandi</div>
+          <div class="ctx">National finalist</div>
+        </div>
       </div>
-      <div class="award">
-        <div class="place">1st</div>
-        <div class="of">place</div>
-        <div class="ev">Code for Society, IIT&nbsp;Tirupati</div>
-        <div class="ctx">Legal-compliance RAG — AttorneysInRAGs</div>
-      </div>
-      <div class="award">
-        <div class="place">5th</div>
-        <div class="of">of 23 IITs</div>
-        <div class="ev">Inter IIT Tech Meet 14.0</div>
-        <div class="ctx">Vigil360 — real-time KYC pipeline</div>
-      </div>
-      <div class="award">
-        <div class="place">5th</div>
-        <div class="of">of 400+ teams</div>
-        <div class="ev">Orion Astrathon, IIT&nbsp;Mandi</div>
-        <div class="ctx">National finalist</div>
+      <p class="award-tier">Intra-college</p>
+      <div class="awards-grid awards-grid--2">
+        <div class="award">
+          <div class="place">1st</div>
+          <div class="of">place</div>
+          <div class="ev">Code for Society, IIT&nbsp;Tirupati</div>
+          <div class="ctx">Legal-compliance RAG — AttorneysInRAGs</div>
+        </div>
+        <div class="award">
+          <div class="place">2nd</div>
+          <div class="of">place</div>
+          <div class="ev">CodeForge, IIT&nbsp;Tirupati</div>
+          <div class="ctx">Disaster-response triage — speech-to-text, denoising, and LLM pipeline</div>
+        </div>
       </div>
     </div>
   </div>
