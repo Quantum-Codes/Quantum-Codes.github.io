@@ -3,8 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ankit Sinha — Backend Systems &amp; Applied AI</title>
-<meta name="description" content="Ankit Sinha builds backend systems and applied-AI tools. Third-year CSE at IIT Tirupati: streaming data pipelines, RAG, backends, and agentic systems.">
+<title>Ankit Sinha | Backend systems and applied AI</title>
+<meta name="description" content="Ankit Sinha, third-year CSE at IIT Tirupati. Backend systems and applied AI: streaming pipelines, RAG, and an AI assistant for Ethereum wallets.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ankit Sinha | Backend systems and applied AI">
+<meta property="og:description" content="Third-year CSE at IIT Tirupati. Streaming pipelines, RAG, and an AI assistant for Ethereum wallets.">
+<meta property="og:url" content="https://quantum-codes.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%231E40D8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -30,6 +35,7 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
+html{scroll-padding-top:4.2rem}
 @media (prefers-reduced-motion: no-preference){ html{scroll-behavior:smooth} }
 body{
   font-family:var(--display);
@@ -90,24 +96,17 @@ img{max-width:100%}
   border-bottom:2px solid transparent;
 }
 .nav-links a:hover{color:var(--ink);border-bottom-color:var(--cobalt)}
-.nav-links .gh{color:var(--ink)}
 @media (max-width:680px){
   .nav-links li.hide-m{display:none}
+  .nav-links a{padding:.6rem 0}
 }
 
 /* ============ hero ============ */
 .hero{
   position:relative;
   padding:clamp(4rem,10vh,7.5rem) 0 clamp(3rem,7vh,5rem);
-  background-image:radial-gradient(color-mix(in srgb, var(--line) 70%, transparent) 1px, transparent 1px);
-  background-size:26px 26px;
   border-bottom:1px solid var(--line-soft);
 }
-.hero::after{ /* fade the dot grid toward the bottom */
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg, transparent 30%, var(--paper) 96%);
-}
-.hero .wrap{position:relative;z-index:1}
 .hero h1{
   font-stretch:120%;
   font-weight:800;
@@ -131,28 +130,10 @@ img{max-width:100%}
 }
 .hero-lede strong{color:var(--ink);font-weight:600}
 
-/* stream line — the pipeline motif */
-.stream{position:relative;height:1px;background:var(--line);margin:2.4rem 0 0;overflow:visible}
-.stream i{
-  position:absolute;top:-2.5px;left:-6px;width:6px;height:6px;border-radius:50%;
-  background:var(--cobalt);
-  animation:flow 5.5s linear infinite;
-  animation-delay:-.9s;
-}
-.stream i:nth-child(2){animation-delay:-2.73s;opacity:.75}
-.stream i:nth-child(3){animation-delay:-4.57s;opacity:.5}
-@keyframes flow{
-  0%{left:-1%;}
-  100%{left:101%;}
-}
-@media (prefers-reduced-motion: reduce){
-  .stream i{animation:none;display:none}
-}
-
 .hero-stats{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  border-left:1px solid var(--line);
-  margin-top:0;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  border:1px solid var(--line);border-right:none;
+  margin-top:2.4rem;
 }
 .hero-stats div{
   border-right:1px solid var(--line);
@@ -160,7 +141,7 @@ img{max-width:100%}
 }
 .hero-stats b{
   display:block;font-stretch:118%;font-weight:780;
-  font-size:clamp(1.7rem,4vw,2.6rem);letter-spacing:-.015em;line-height:1.05;
+  font-size:clamp(1.55rem,3vw,2.15rem);letter-spacing:-.015em;line-height:1.05;
 }
 .hero-stats span{
   display:block;margin-top:.3rem;
@@ -171,6 +152,12 @@ img{max-width:100%}
   display:block;margin-top:.45rem;
   font-family:var(--display);font-size:.88rem;letter-spacing:0;text-transform:none;
   color:var(--ink-soft);line-height:1.45;max-width:24em;
+}
+
+@media (max-width:760px){
+  .hero-stats{grid-template-columns:1fr;border-right:1px solid var(--line)}
+  .hero-stats div{border-right:none;border-bottom:1px solid var(--line);padding:1.1rem 1.2rem 1.2rem}
+  .hero-stats div:last-child{border-bottom:none}
 }
 
 .hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
@@ -209,6 +196,8 @@ section{padding:clamp(3.2rem,8vh,5.5rem) 0}
 .about-fact dl div:last-child{border-bottom:none}
 .about-fact dt{font-family:var(--mono);font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-soft)}
 .about-fact dd{font-weight:560;margin-top:.1rem}
+.about-fact dd a{text-decoration-color:var(--cobalt);text-decoration-thickness:1.5px;text-underline-offset:3px}
+.about-fact dd a:hover{color:var(--cobalt)}
 @media (max-width:760px){ .about-grid{grid-template-columns:1fr} }
 
 /* ============ awards band ============ */
@@ -220,45 +209,31 @@ section{padding:clamp(3.2rem,8vh,5.5rem) 0}
 .awards .tag .dot{color:var(--cobalt-bright)}
 .awards h2{color:#fff}
 .awards .sec-head p{color:var(--band-soft)}
-.awards-grid{
-  display:grid;
-  border-left:1px solid #243237;
-}
-.awards-grid--3{grid-template-columns:repeat(3,1fr)}
-.awards-grid--2{grid-template-columns:repeat(2,1fr)}
-.award{
-  border-right:1px solid #243237;
-  padding:2.6rem clamp(1.4rem,3vw,2.2rem) 2.9rem;
-}
-.award-tier{
+.win-group{
   font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--band-soft);display:flex;align-items:center;gap:.9rem;
-  margin:2.6rem 0 .95rem;
+  font-weight:500;color:var(--band-soft);margin:2.4rem 0 .6rem;
 }
-.award-tier:first-of-type{margin-top:0}
-.award-tier::after{content:"";flex:1;height:1px;background:#243237}
-.award .place{
-  font-stretch:125%;font-weight:800;letter-spacing:-.02em;
-  font-size:clamp(3rem,7vw,4.8rem);line-height:.95;
-  background:linear-gradient(165deg,#F4D688 0%,#E0B040 42%,#B8860B 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 3px 20px rgba(224,176,64,.3));
+.win-group:first-child{margin-top:0}
+.wins{list-style:none;border-top:1px solid #243237}
+.win{
+  display:grid;grid-template-columns:5.5rem minmax(0,1.15fr) minmax(0,1fr) 5.5rem;
+  gap:.3rem 1.6rem;align-items:baseline;
+  padding:1.05rem 0;border-bottom:1px solid #243237;
 }
-.award .of{
-  font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--band-soft);margin-top:.45rem;
+.win .place{
+  font-stretch:120%;font-weight:780;font-size:1.75rem;letter-spacing:-.02em;line-height:1;
+  color:#E0B040;
 }
-.award .ev{font-weight:600;margin-top:.85rem;line-height:1.35;color:#fff}
-.award .ctx{font-size:.88rem;color:var(--band-soft);margin-top:.3rem;line-height:1.45}
-@media (max-width:640px){
-  .awards-grid--3{grid-template-columns:1fr}
-  .awards-grid--3 .award{border-right:none;border-bottom:1px solid #243237}
-  .awards-grid--3 .award:last-child{border-bottom:none}
-}
-@media (max-width:480px){
-  .awards-grid--2{grid-template-columns:1fr}
-  .awards-grid--2 .award{border-right:none;border-bottom:1px solid #243237}
-  .awards-grid--2 .award:last-child{border-bottom:none}
+.win .ev{font-weight:600;color:#fff;line-height:1.4}
+.win .ev small{display:block;font-size:.86rem;font-weight:430;color:var(--band-soft)}
+.win .ctx{font-size:.95rem;color:#C9D3D6;line-height:1.45}
+.win .ctx a{color:#fff;text-decoration-color:var(--cobalt-bright);text-decoration-thickness:1.5px;text-underline-offset:3px}
+.win .ctx a:hover{color:var(--cobalt-bright)}
+.win .when{font-family:var(--mono);font-size:.76rem;color:var(--band-soft);text-align:right;white-space:nowrap}
+.awards a:focus-visible,.contact a:focus-visible,footer a:focus-visible{outline-color:var(--cobalt-bright)}
+@media (max-width:760px){
+  .win{grid-template-columns:4.2rem minmax(0,1fr)}
+  .win .ctx,.win .when{grid-column:2;text-align:left}
 }
 
 /* ============ projects ============ */
@@ -266,7 +241,7 @@ section{padding:clamp(3.2rem,8vh,5.5rem) 0}
 .tier:last-of-type{margin-bottom:0}
 .tier-label{position:sticky;top:4.4rem;align-self:start}
 .tier-label .t-name{
-  font-stretch:115%;font-weight:720;font-size:1.05rem;letter-spacing:-.01em;margin-top:.4rem;
+  font-stretch:115%;font-weight:720;font-size:1.05rem;letter-spacing:-.01em;line-height:1.35;
 }
 .tier-label .t-sub{font-size:.85rem;color:var(--ink-soft);margin-top:.25rem;line-height:1.45}
 .cards{position:relative;border-left:1px solid var(--line);padding-left:clamp(1.4rem,3vw,2.2rem);display:grid;gap:2.6rem}
@@ -316,7 +291,7 @@ section{padding:clamp(3.2rem,8vh,5.5rem) 0}
   .trail-fill,.trail-dot{display:none}
   .project.pulse::after{animation:none;opacity:0}
 }
-/* featured project — Vigil360 */
+/* featured project */
 .project.featured{
   --node-top:1.95rem;
   --node-color:var(--gold);
@@ -329,15 +304,19 @@ section{padding:clamp(3.2rem,8vh,5.5rem) 0}
   border-radius:6px;
   padding:1.5rem clamp(1.1rem,2.5vw,1.7rem) 1.7rem;
 }
-.project.featured .p-head h3{font-size:clamp(1.55rem,3.4vw,2.15rem)}
+.project.featured .p-head h4{font-size:clamp(1.55rem,3.4vw,2.15rem)}
 .project.featured .p-desc{max-width:none;font-size:1.04rem}
 .project.featured .manifest{background:var(--paper)}
 .tag .feat{color:var(--gold);font-weight:600}
 .p-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem .9rem;margin-top:.45rem}
-.p-head h3{
+.p-head h4{
   font-stretch:116%;font-weight:740;font-size:clamp(1.25rem,2.6vw,1.6rem);
   letter-spacing:-.015em;line-height:1.1;
 }
+.p-shot{margin-top:1.2rem}
+.p-shot a{display:block;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.p-shot img{display:block;width:100%;height:auto}
+.p-shot figcaption{font-size:.88rem;color:var(--ink-soft);margin-top:.5rem;line-height:1.5}
 .p-sub{color:var(--ink-soft);font-weight:520;font-size:.95rem}
 .p-desc{margin-top:.7rem;max-width:46em;color:var(--ink-soft)}
 .p-desc strong{color:var(--ink);font-weight:600}
@@ -393,10 +372,12 @@ section{padding:clamp(3.2rem,8vh,5.5rem) 0}
 .footnotes ul{list-style:none;display:grid;gap:.55rem;margin-top:.8rem}
 .footnotes li{font-size:.92rem;color:var(--ink-soft);max-width:52em}
 .footnotes li b{color:var(--ink);font-weight:600}
+.footnotes li a{text-decoration-color:var(--cobalt);text-decoration-thickness:1.5px;text-underline-offset:3px}
+.footnotes li a:hover{color:var(--cobalt)}
 
 /* ============ skills ============ */
 .skills{border-top:1px solid var(--line-soft)}
-.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-left:1px solid var(--line)}
+.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-right:none}
 .skill-col{border-right:1px solid var(--line);padding:1.2rem 1.2rem 1.4rem}
 .skill-col h3{
   font-family:var(--mono);font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;
@@ -406,13 +387,7 @@ section{padding:clamp(3.2rem,8vh,5.5rem) 0}
 .skill-col li{font-weight:520;font-size:.95rem}
 @media (max-width:880px){
   .skills-grid{grid-template-columns:repeat(2,1fr)}
-  .skill-col{border-bottom:1px solid var(--line)}
-  .skill-col:nth-child(3),.skill-col:nth-child(4){border-bottom:none}
-}
-@media (max-width:480px){
-  .skills-grid{grid-template-columns:1fr}
-  .skill-col{border-bottom:1px solid var(--line) !important;border-right:none}
-  .skill-col:last-child{border-bottom:none !important}
+  .skill-col:nth-child(-n+2){border-bottom:1px solid var(--line)}
 }
 
 /* ============ roles / education ============ */
@@ -425,6 +400,7 @@ section{padding:clamp(3.2rem,8vh,5.5rem) 0}
 }
 .roles li:last-child{border-bottom:none}
 .roles li b{font-weight:620}
+.roles li small{display:block;font-size:.88rem;font-weight:430;color:var(--ink-soft)}
 .roles li span{color:var(--ink-soft);font-size:.92rem}
 .edu{
   border:1px solid var(--line);border-radius:4px;background:var(--paper-raise);
@@ -451,6 +427,7 @@ section{padding:clamp(3.2rem,8vh,5.5rem) 0}
 .contact p{color:var(--band-soft);margin-top:1rem;max-width:38em}
 .contact .tag{color:var(--band-soft)}
 .contact .tag .dot{color:var(--cobalt-bright)}
+.btn-mail{text-transform:none;letter-spacing:.02em}
 .contact-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
 .contact .btn{border-color:#3A4A50;color:#fff}
 .contact .btn:hover{background:#fff;border-color:#fff;color:var(--band)}
@@ -485,13 +462,13 @@ footer a:hover{color:#fff}
   <div class="nav-inner">
     <a class="nav-mark" href="#top">ANKIT&nbsp;SINHA</a>
     <ul class="nav-links">
-      <li><a href="#about" class="hide-m">About</a></li>
+      <li class="hide-m"><a href="#about">About</a></li>
       <li class="hide-m"><a href="#results">Results</a></li>
       <li><a href="#work">Work</a></li>
       <li class="hide-m"><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
-      <li><a class="gh" href="https://github.com/Quantum-Codes" target="_blank" rel="noopener">GitHub ↗</a></li>
-      <li><a href="/blog">Blog</a></li>
+      <li><a href="/blog/">Blog</a></li>
+      <li class="hide-m"><a href="https://github.com/Quantum-Codes" target="_blank" rel="noopener">GitHub ↗</a></li>
     </ul>
   </div>
 </nav>
@@ -499,30 +476,32 @@ footer a:hover{color:#fff}
 <!-- ============ HERO ============ -->
 <header class="hero" id="top">
   <div class="wrap">
-    <p class="tag"><span class="dot">●</span> IIT Tirupati · B.Tech CSE · Class of 2028</p>
+    <p class="tag">IIT Tirupati · B.Tech CSE · Class of 2028</p>
     <h1>Ankit<br><span class="thin">Sinha</span></h1>
     <p class="hero-role">I build backend systems and applied-AI tools.</p>
     <p class="hero-lede">
-      I build <strong>streaming data pipelines, RAG, backends, and agentic systems</strong> —
-      using AI where it helps and owning the hard decisions myself.
+      Mostly streaming data pipelines, search over documents, and AI agents whose work gets
+      checked by ordinary code.
     </p>
-
-    <div class="stream" aria-hidden="true"><i></i><i></i><i></i></div>
 
     <div class="hero-stats" role="list">
       <div role="listitem">
-        <b>100,000+</b><span>installs · ScraGet</span>
-        <span class="sub">A published Python package I built as a teenager — real distribution, still installed today.</span>
+        <b>100,000+</b><span>Installs · ScraGet</span>
+        <span class="sub">A Python package I wrote and published in school.</span>
+      </div>
+      <div role="listitem">
+        <b>2nd of 1,815</b><span>Teams · Pathway Hackathon</span>
+        <span class="sub">One of six top-five finishes since October 2025.</span>
       </div>
       <div role="listitem">
         <b>8.93</b><span>CGPA · IIT Tirupati</span>
-        <span class="sub">B.Tech Computer Science &amp; Engineering, Class of 2028.</span>
+        <span class="sub">Computer Science &amp; Engineering, third year.</span>
       </div>
     </div>
 
     <div class="hero-cta">
       <a class="btn btn-solid" href="#work">See the work</a>
-      <a class="btn" href="https://drive.google.com/file/d/1_g8Rqu2Nm35WOHWZbfrxBNhBHPG2LHpQ/view?usp=drive_link" target="_blank" rel="noopener">Résumé</a>
+      <a class="btn" href="https://drive.google.com/file/d/1_g8Rqu2Nm35WOHWZbfrxBNhBHPG2LHpQ/view?usp=drive_link" target="_blank" rel="noopener">Résumé ↗</a>
       <a class="btn" href="https://www.linkedin.com/in/-ankit-sinha" target="_blank" rel="noopener">LinkedIn ↗</a>
     </div>
   </div>
@@ -533,80 +512,88 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <div class="sec-head reveal">
       <p class="tag"><span class="dot">01</span> About</p>
-      <h2>Shipping since before college.</h2>
+      <h2>It started with Scratch.</h2>
     </div>
     <div class="about-grid reveal">
       <div>
         <p>
-          I taught myself to program in the Scratch community as a kid. That turned into
-          <strong>ScraGet</strong> — a Python package with 100,000+ installs — and community bots run at
-          real scale, all before college.
+          I taught myself to program in the Scratch community as a kid. That led to
+          <strong>ScraGet</strong>, a Python package for pulling data about Scratch projects and
+          profiles without dealing with the web APIs directly.
         </p>
         <p>
-          Now I'm a CSE undergrad at <strong>IIT Tirupati</strong>, where I help lead the coding club
-          and mentor juniors — while shipping streaming pipelines, RAG systems, and embedded firmware.
+          I'm now in my third year of CSE at <strong>IIT Tirupati</strong>, where I mentor the coding
+          club. Much of the work below came out of competitions: a fraud-monitoring pipeline,
+          a legal-compliance checker, and an AI assistant for Ethereum wallets.
         </p>
         <p>
-          The through-line: <strong>I use AI where it helps and own the hard decisions myself.</strong>
-          I'm aiming at backend and applied-AI roles where the system actually has to work.
+          I use AI coding tools heavily. What I care about is the design, the testing, and knowing
+          what a system still gets wrong.
         </p>
       </div>
       <aside class="about-fact" aria-label="Quick facts">
         <dl>
-          <div><dt>Focus</dt><dd>Backend systems × Applied AI</dd></div>
+          <div><dt>Focus</dt><dd>Backend systems and applied AI</dd></div>
           <div><dt>Currently</dt><dd>3rd year B.Tech CSE, IIT Tirupati</dd></div>
-          <div><dt>Looking for</dt><dd>Summer 2027 internships</dd></div>
+          <div><dt>Latest</dt><dd><a href="#kibo">Kibo, 4th at Inter IIT Tech Meet 15.0</a></dd></div>
         </dl>
       </aside>
     </div>
   </div>
 </section>
 
-<!-- ============ RESULTS ============ -->
+<!-- ============ RESULTS ============
+     One <li class="win"> per result. Add or remove rows freely; the layout doesn't depend on the count. -->
 <section class="awards" id="results">
   <div class="wrap">
     <div class="sec-head reveal">
       <p class="tag"><span class="dot">02</span> Results</p>
-      <h2>Five competition placements.</h2>
-      <p>Three national, two intra-college — across systems, RAG, and applied-AI builds.</p>
+      <h2>Competition results.</h2>
+      <p>All of these were team entries.</p>
     </div>
     <div class="reveal">
-      <p class="award-tier">National</p>
-      <div class="awards-grid awards-grid--3">
-        <div class="award">
-          <div class="place">2nd</div>
-          <div class="of">of 1,815 teams</div>
-          <div class="ev">Pathway Hackathon, IIT&nbsp;Ropar</div>
-          <div class="ctx">Real-time RAG research assistant</div>
-        </div>
-        <div class="award">
-          <div class="place">5th</div>
-          <div class="of">of 23 IITs</div>
-          <div class="ev">Inter IIT Tech Meet 14.0</div>
-          <div class="ctx">Vigil360 — real-time KYC pipeline</div>
-        </div>
-        <div class="award">
-          <div class="place">5th</div>
-          <div class="of">of 400+ teams</div>
-          <div class="ev">Orion Astrathon, IIT&nbsp;Mandi</div>
-          <div class="ctx">National finalist</div>
-        </div>
-      </div>
-      <p class="award-tier">Intra-college</p>
-      <div class="awards-grid awards-grid--2">
-        <div class="award">
-          <div class="place">1st</div>
-          <div class="of">place</div>
-          <div class="ev">Code for Society, IIT&nbsp;Tirupati</div>
-          <div class="ctx">Legal-compliance RAG — AttorneysInRAGs</div>
-        </div>
-        <div class="award">
-          <div class="place">2nd</div>
-          <div class="of">place</div>
-          <div class="ev">CodeForge, IIT&nbsp;Tirupati</div>
-          <div class="ctx">Disaster-response triage — speech-to-text, denoising, and LLM pipeline</div>
-        </div>
-      </div>
+      <h3 class="win-group" id="wins-national">National</h3>
+      <ul class="wins" aria-labelledby="wins-national">
+        <li class="win">
+          <span class="place">2nd</span>
+          <span class="ev">Pathway Hackathon, IIT&nbsp;Ropar<small>1,815 teams</small></span>
+          <span class="ctx">RAG research assistant</span>
+          <span class="when">Oct 2025</span>
+        </li>
+        <li class="win">
+          <span class="place">4th</span>
+          <span class="ev">Inter IIT Tech Meet 15.0<small>Ethereum Foundation problem</small></span>
+          <span class="ctx"><a href="#kibo">Kibo</a>, an AI assistant for Ethereum wallets</span>
+          <span class="when">Dec 2026</span>
+        </li>
+        <li class="win">
+          <span class="place">5th</span>
+          <span class="ev">Inter IIT Tech Meet 14.0<small>Pathway problem · tied · 23 IITs</small></span>
+          <span class="ctx"><a href="#vigil360">Vigil360</a>, a live KYC and fraud pipeline</span>
+          <span class="when">Dec 2025</span>
+        </li>
+        <li class="win">
+          <span class="place">5th</span>
+          <span class="ev">Orion Astrothon, IIT&nbsp;Mandi<small>400+ teams</small></span>
+          <span class="ctx">Aurora predictor</span>
+          <span class="when">Mar 2026</span>
+        </li>
+      </ul>
+      <h3 class="win-group" id="wins-college">IIT Tirupati</h3>
+      <ul class="wins" aria-labelledby="wins-college">
+        <li class="win">
+          <span class="place">1st</span>
+          <span class="ev">Code for Society</span>
+          <span class="ctx"><a href="#attorneysinrags">AttorneysInRAGs</a>, a legal-compliance checker</span>
+          <span class="when">Jan 2026</span>
+        </li>
+        <li class="win">
+          <span class="place">2nd</span>
+          <span class="ev">Codeforge</span>
+          <span class="ctx">Relief-shelter management with local LLM triage</span>
+          <span class="when">Mar 2026</span>
+        </li>
+      </ul>
     </div>
   </div>
 </section>
@@ -616,38 +603,88 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <div class="sec-head reveal">
       <p class="tag"><span class="dot">03</span> Work</p>
-      <h2>Scoped to exactly what I built.</h2>
-      <p>
-        Team projects below credit only my own contribution.
-      </p>
+      <h2>Projects.</h2>
+      <p>For team projects, "My part" covers only what I did.</p>
     </div>
 
-    <!-- Tier 1 -->
+    <!-- Main projects -->
     <div class="tier reveal">
       <div class="tier-label">
-        <p class="tag">Tier 1</p>
-        <p class="t-name">Flagships</p>
-        <p class="t-sub">The three projects that define the backend × applied-AI story.</p>
+        <h3 class="t-name">Main projects</h3>
+        <p class="t-sub">Backend and applied AI, built with teams.</p>
       </div>
       <div class="cards">
 
-        <article class="project featured">
-          <p class="tag"><span class="feat">Featured</span> · Team · Inter IIT Tech Meet 14.0</p>
+        <article class="project featured" id="kibo">
+          <p class="tag"><span class="feat">Latest</span> · Team of 5, lead · Nov–Dec 2026</p>
           <div class="p-head">
-            <h3>Vigil360</h3>
-            <span class="p-sub">Real-time KYC &amp; fraud-detection pipeline</span>
+            <h4>Kibo</h4>
+            <span class="p-sub">AI assistant for Ethereum wallets</span>
           </div>
           <p class="p-desc">
-            An agentic streaming system that ingests KYC data and runs continuous risk checks against
-            live sanctions and adverse-media sources — cutting KYC form processing from
-            <strong>two days to about three minutes</strong>.
+            Type "pay Alice 20 USDC from this invoice" and Kibo works out the steps. A model writes
+            the plan, ordinary code checks it, and <strong>only your own wallet can sign</strong>.
+            Kibo never holds your keys.
+          </p>
+          <figure class="p-shot">
+            <a href="assets/kibo-plan.webp" target="_blank" rel="noopener" aria-label="Open the Kibo screenshot at full size">
+              <img src="assets/kibo-plan.webp" width="1220" height="508" loading="lazy"
+                alt="Kibo's interface: a request with several conditions, shown as a graph of connected steps in green, red and grey.">
+            </a>
+            <figcaption>One request with nested conditions, drawn as a plan. Green steps are done, red is a condition that wasn't met, and grey steps are waiting.</figcaption>
+          </figure>
+          <div class="manifest">
+            <div>
+              <span class="k">My part</span>
+              <span class="v">Led the team, designed the core pipeline with a teammate, and led the
+              benchmarks and red-teaming. The two of us wrote a detailed spec, and AI coding agents
+              generated the code from it. <em>Teammates did most of the interface and the wallet
+              testing, and came up with the plan graph.</em></span>
+            </div>
+            <div>
+              <span class="k">Dropped</span>
+              <span class="v">My first planner made two model calls. I tested it against a single call on
+              13 local models and 52 requests. On simpler requests, one call was at least as accurate in
+              under half the time, so I dropped mine. Complex requests failed both ways, so by default
+              those go to a cloud model, with sensitive details masked and after asking you.</span>
+            </div>
+            <div>
+              <span class="k">Tested</span>
+              <span class="v">In an end-to-end run with Gemini 3.8 Flash, 89 of 102 test requests passed and 1 of 46 attack
+              prompts got through. The repository covers the failures.</span>
+            </div>
+            <div>
+              <span class="k">Stack</span>
+              <span class="v chips"><span data-icon="python">Python</span><span>llama.cpp</span><span>Gemma</span><span>TypeScript</span><span>MetaMask</span></span>
+            </div>
+            <div>
+              <span class="k">Result</span>
+              <span class="v">4th on the Ethereum Foundation problem, Inter IIT Tech Meet 15.0</span>
+            </div>
+          </div>
+          <div class="p-links">
+            <a href="https://github.com/Quantum-Codes/Ethereum-InterIIT-15" target="_blank" rel="noopener">Repository ↗</a>
+            <a href="https://github.com/Quantum-Codes/Ethereum-InterIIT-15/blob/HEAD/demo/3962_demo.mp4" target="_blank" rel="noopener">Demo video (16 min) ↗</a>
+          </div>
+        </article>
+
+        <article class="project" id="vigil360">
+          <p class="tag">Team of 7 · Oct–Dec 2025</p>
+          <div class="p-head">
+            <h4>Vigil360</h4>
+            <span class="p-sub">Live KYC and fraud monitoring</span>
+          </div>
+          <p class="p-desc">
+            Reads customer KYC forms and keeps checking those customers against sanctions lists and
+            news. It cut KYC form processing from <strong>two days to about three minutes</strong>.
           </p>
           <div class="manifest">
             <div>
-              <span class="k">Owned</span>
-              <span class="v">The entire streaming data pipeline and agent orchestration — the system's
-              core engine. I set the architecture and did all integration, wiring teammates' modules
-              <em>(risk model, dashboard)</em> into it.</span>
+              <span class="k">My part</span>
+              <span class="v">Pipeline architecture and integration. I set up the Kafka, Debezium and
+              PostgreSQL backbone, defined how three risk-checking modules should plug in, and
+              combined them into one Pathway pipeline. <em>Teammates built the modules, the risk
+              model and the dashboard.</em></span>
             </div>
             <div>
               <span class="k">Stack</span>
@@ -655,227 +692,228 @@ footer a:hover{color:#fff}
             </div>
             <div>
               <span class="k">Result</span>
-              <span class="v">5th of 23 IITs — Inter IIT Tech Meet 14.0</span>
+              <span class="v">Tied 5th on the Pathway problem, Inter IIT Tech Meet 14.0</span>
             </div>
           </div>
           <div class="p-links">
-            <a href="https://github.com/Quantum-Codes/Pathway-InterIIT-14" target="_blank" rel="noopener">Repository</a>
+            <a href="https://github.com/Quantum-Codes/Pathway-InterIIT-14" target="_blank" rel="noopener">Repository ↗</a>
           </div>
         </article>
 
-        <article class="project">
-          <p class="tag">5-person course hackathon project</p>
+        <article class="project" id="attorneysinrags">
+          <p class="tag">Team of 5, lead · Jan 2026</p>
           <div class="p-head">
-            <h3>AttorneysInRAGs</h3>
-            <span class="p-sub">Legal-compliance analysis with RAG</span>
+            <h4>AttorneysInRAGs</h4>
+            <span class="p-sub">Legal-compliance checker</span>
           </div>
           <p class="p-desc">
-            Scores a Terms-of-Service document by how many rules from a legal rules database it
-            <strong>actually satisfies</strong>.
+            Takes a Terms of Service document and scores how many rules it satisfies, using a database
+            of <strong>111 legal rules</strong>. Built in a 24-hour hackathon.
           </p>
           <div class="manifest">
             <div>
-              <span class="k">Owned</span>
-              <span class="v">Led the project, worked on the backend: a rules database with severity/type/source
-              classification; a DistilBART classifier that strips legal filler; stop-word and
-              duplicate-removal preprocessing; hybrid keyword-and-similarity rule retrieval; a local
-              quantized LLM <em>(Llama&nbsp;3 / Mistral via Ollama)</em> doing the compliance scoring,
-              with context-window packing for long documents; and risk scoring on top.</span>
+              <span class="k">My part</span>
+              <span class="v">The whole backend. Cheap filters run first: a legal-keyword check, then a
+              DistilBART classifier that drops filler. Each sentence left is matched to its closest
+              rule by embedding search, and a local Mistral model scores the matches.</span>
             </div>
             <div>
               <span class="k">Stack</span>
-              <span class="v chips"><span data-icon="python">Python</span><span data-icon="huggingface">DistilBART</span><span data-icon="ollama">Ollama</span><span data-icon="mistral">Llama 3 / Mistral</span></span>
+              <span class="v chips"><span data-icon="python">Python</span><span data-icon="huggingface">DistilBART</span><span>ChromaDB</span><span data-icon="ollama">Ollama</span><span data-icon="mistral">Mistral 7B</span></span>
             </div>
             <div>
               <span class="k">Result</span>
-              <span class="v">1st place — Code for Society, IIT Tirupati</span>
+              <span class="v">1st at Code for Society, IIT Tirupati</span>
             </div>
           </div>
           <div class="p-links">
-            <a href="https://github.com/Quantum-Codes/AttorneysInRAGs" target="_blank" rel="noopener">Repository</a>
+            <a href="https://github.com/Quantum-Codes/AttorneysInRAGs" target="_blank" rel="noopener">Repository ↗</a>
           </div>
         </article>
 
-        <article class="project">
-          <p class="tag">Solo · Published package</p>
+      </div>
+    </div>
+
+    <!-- Published -->
+    <div class="tier reveal">
+      <div class="tier-label">
+        <h3 class="t-name">Published</h3>
+        <p class="t-sub">Solo work I released publicly.</p>
+      </div>
+      <div class="cards">
+
+        <article class="project" id="scraget">
+          <p class="tag">Solo · 2021–2022</p>
           <div class="p-head">
-            <h3>ScraGet</h3>
+            <h4>ScraGet</h4>
             <span class="p-sub">Python wrapper for the Scratch APIs</span>
           </div>
           <p class="p-desc">
-            A published package that abstracts the Scratch web APIs into a clean Pythonic interface,
-            cutting boilerplate by ~70%. Built as a teenager, installed
-            <strong>100,000+ times</strong> over its lifetime — real distribution, real users, real
-            maintenance.
+            Covers 17 endpoints across two Scratch APIs, handles paging, and can watch a project's
+            cloud variables for changes. It's no longer maintained.
           </p>
           <div class="manifest">
             <div>
-              <span class="k">Owned</span>
-              <span class="v">Everything — API design, implementation, releases, and docs.</span>
-            </div>
-            <div>
               <span class="k">Stack</span>
-              <span class="v chips"><span data-icon="python">Python</span><span>REST APIs</span></span>
+              <span class="v chips"><span data-icon="python">Python</span><span>REST APIs</span><span>PyPI</span></span>
             </div>
             <div>
               <span class="k">Result</span>
-              <span class="v">100,000+ installs</span>
+              <span class="v">100,000+ installs over its lifetime</span>
             </div>
           </div>
           <div class="p-links">
-            <a href="https://github.com/Quantum-Codes/ScraGet" target="_blank" rel="noopener">Repository</a>
+            <a href="https://github.com/Quantum-Codes/ScraGet" target="_blank" rel="noopener">Repository ↗</a>
+          </div>
+        </article>
+
+        <article class="project" id="josaa">
+          <p class="tag">Solo · May–Jun 2025</p>
+          <div class="p-head">
+            <h4>JoSAA dataset</h4>
+            <span class="p-sub">College admissions data, cleaned up</span>
+          </div>
+          <p class="p-desc">
+            Turns official admissions PDFs and web pages into spreadsheets students can filter while
+            choosing colleges: 51k rows from PDF reports, 48k allotment rows and 11k scraped rows.
+          </p>
+          <div class="manifest">
+            <div>
+              <span class="k">Stack</span>
+              <span class="v chips"><span data-icon="python">Python</span><span>BeautifulSoup</span><span>pypdf2</span><span data-icon="mysql">MySQL</span></span>
+            </div>
+            <div>
+              <span class="k">Result</span>
+              <span class="v">72,000+ views and 440+ shares on Reddit</span>
+            </div>
+          </div>
+          <div class="p-links">
+            <a href="https://github.com/Quantum-Codes/JoSAA_2024" target="_blank" rel="noopener">Repository ↗</a>
           </div>
         </article>
 
       </div>
     </div>
 
-    <!-- Tier 2 -->
+    <!-- Hardware -->
     <div class="tier reveal">
       <div class="tier-label">
-        <p class="tag">Tier 2</p>
-        <p class="t-name">Systems &amp; ownership</p>
-        <p class="t-sub">Lower in the stack, or bigger in scope.</p>
+        <h3 class="t-name">Closer to hardware</h3>
+        <p class="t-sub">A device and a processor design.</p>
       </div>
       <div class="cards">
 
-        <article class="project">
-          <p class="tag">2-person course project</p>
+        <article class="project" id="manikin">
+          <p class="tag">Team of 12, lead · 2026</p>
           <div class="p-head">
-            <h3>Pipelined RISC-V Processor</h3>
+            <h4>CPR training manikin</h4>
+            <span class="p-sub">Sensors, firmware and a phone app</span>
           </div>
           <p class="p-desc">
-            A <strong>5-stage pipelined RISC-V processor</strong> with full hazard forwarding and a
-            three-level cache hierarchy with LRU replacement.
+            Gives live feedback on a phone while you practise CPR. The prototype cost
+            <strong>about ₹3,670</strong>, against ₹30,000 or more for commercial units.
           </p>
           <div class="manifest">
             <div>
-              <span class="k">Owned</span>
-              <span class="v">Designed the pipeline and the forwarding logic; defended the design in a
-              live viva.</span>
-            </div>
-          </div>
-          <div class="p-links">
-            <a href="https://github.com/Quantum-Codes/riscv-pipelined-processor" target="_blank" rel="noopener">Repository</a>
-          </div>
-        </article>
-
-        <article class="project">
-          <p class="tag">Solo · Real users</p>
-          <div class="p-head">
-            <h3>JoSAA Data Pipeline</h3>
-          </div>
-          <p class="p-desc">
-            A scraping and parsing pipeline that turned official JoSAA reports and PDFs into clean,
-            queryable admissions data — <strong>110,000+ rows</strong> processed, used by
-            <strong>6,000+ students</strong> during counselling, with 66,000+ impressions across
-            student forums.
-          </p>
-          <div class="manifest">
-            <div>
-              <span class="k">Owned</span>
-              <span class="v">All of it — solo build.</span>
+              <span class="k">My part</span>
+              <span class="v">Led the team, from choosing members to parts and integration, and wrote
+              the ESP32 firmware that reads the sensors and sends the data over Bluetooth.
+              <em>A teammate built the app.</em></span>
             </div>
             <div>
               <span class="k">Stack</span>
-              <span class="v chips"><span data-icon="python">Python</span><span>BeautifulSoup</span><span data-icon="mysql">MySQL</span></span>
+              <span class="v chips"><span data-icon="esp32">ESP32</span><span data-icon="cpp">C++</span><span data-icon="ble">Bluetooth Classic</span></span>
             </div>
           </div>
           <div class="p-links">
-            <a href="https://github.com/Quantum-Codes/JoSAA_2024" target="_blank" rel="noopener">Repository</a>
+            <a href="https://github.com/Quantum-Codes/medical_manikin" target="_blank" rel="noopener">Repository ↗</a>
           </div>
         </article>
 
-        <article class="project">
-          <p class="tag">Led 12-person team</p>
+        <article class="project" id="riscv">
+          <p class="tag">Team of 2 · Course project</p>
           <div class="p-head">
-            <h3>Sensor-Enabled CPR Training Manikin</h3>
+            <h4>RISC-V processor</h4>
+            <span class="p-sub">5-stage pipeline</span>
           </div>
           <p class="p-desc">
-            A low-cost CPR training manikin built for <strong>~₹3,670</strong> against ₹30,000+
-            commercial units — roughly 10× cheaper — with live feedback to a companion mobile app.
+            A pipelined processor with forwarding and a three-level cache that replaces the least
+            recently used data first.
           </p>
           <div class="manifest">
             <div>
-              <span class="k">Owned</span>
-              <span class="v">Led the 12-person team end to end <em>(hiring and team formation,
-              architecture, budget and parts, dispute resolution, integration)</em> and personally
-              built the ESP32 firmware: sensor acquisition, calibration, and BLE telemetry, in
-              Embedded C++. The companion app was a teammate's build.</span>
+              <span class="k">My part</span>
+              <span class="v">The pipeline and forwarding design, which I defended in a live viva.</span>
             </div>
-            <div>
-              <span class="k">Stack</span>
-              <span class="v chips"><span data-icon="esp32">ESP32</span><span data-icon="cpp">Embedded C++</span><span data-icon="ble">BLE</span></span>
-            </div>
-          </div>
-          <div class="p-links">
-            <a href="https://github.com/Quantum-Codes/medical-manikin" target="_blank" rel="noopener">Repository</a>
           </div>
         </article>
 
       </div>
     </div>
 
-    <!-- Tier 3 -->
+    <!-- Ideas and writing -->
     <div class="tier reveal">
       <div class="tier-label">
-        <p class="tag">Tier 3</p>
-        <p class="t-name">Ideas &amp; teaching</p>
-        <p class="t-sub">Thinking in public: AI systems design, research, and writing.</p>
+        <h3 class="t-name">Ideas and writing</h3>
+        <p class="t-sub">Teaching, research and experiments.</p>
       </div>
       <div class="cards">
 
-        <article class="project">
-          <p class="tag">AI coaching system</p>
+        <article class="project" id="menace">
+          <p class="tag">Blog series · 2026</p>
           <div class="p-head">
-            <h3>Pointer Invariant Coach</h3>
+            <h4>Programming MENACE</h4>
+            <span class="p-sub">A tic-tac-toe AI made of matchboxes</span>
           </div>
           <p class="p-desc">
-            An AI coaching system — a folder of markdown, deliberately — that walks competitive
-            programmers through five gates and <strong>won't let them write a line of code</strong>
-            until they can state their loop invariant precisely.
+            Teaches first-years a simple reinforcement-learning AI. The second post cuts tic-tac-toe
+            from <strong>19,683 boards to 304</strong> by removing invalid and symmetric ones.
+          </p>
+          <div class="p-links">
+            <a href="/blog/">Read the blog</a>
+          </div>
+        </article>
+
+        <article class="project" id="invariant-coach">
+          <p class="tag">Solo</p>
+          <div class="p-head">
+            <h4>Pointer Invariant Coach</h4>
+            <span class="p-sub">AI coach for competitive programming</span>
+          </div>
+          <p class="p-desc">
+            A folder of instructions for an AI coach that won't let you write code until you can state
+            your loop invariant: what stays true at every step.
           </p>
           <div class="manifest">
             <div>
               <span class="k">Result</span>
-              <span class="v">Honorable mention — Jake's Weekly Comp</span>
+              <span class="v">Honorable mention, Jake's Weekly Comp</span>
             </div>
           </div>
           <div class="p-links">
-            <a href="https://github.com/Quantum-Codes/pointer-invariant-coach" target="_blank" rel="noopener">Repository</a>
+            <a href="https://github.com/Quantum-Codes/pointer-invariant-coach" target="_blank" rel="noopener">Repository ↗</a>
           </div>
         </article>
 
-        <article class="project">
-          <p class="tag">Research · Conceptual</p>
+        <article class="project" id="observer-paradox">
+          <p class="tag">Team course project · Apr 2026</p>
           <div class="p-head">
-            <h3>The Observer Paradox</h3>
+            <h4>The Observer Paradox</h4>
             <span class="p-sub">Adaptive software</span>
           </div>
           <p class="p-desc">
-            A research project on reducing software bloat without runtime monitoring — the core
-            argument being that the monitoring often <strong>costs more than the bloat it manages</strong>.
-            Delivered as a markdown knowledgebase and a multi-agent orchestration design; earned an
-            S grade for the course.
+            An app can shed features you don't use, but watching what you use can cost more memory
+            than it saves. This project looked at reducing bloat without that monitoring.
           </p>
-          <div class="p-links">
-            <a href="https://github.com/Quantum-Codes/adaptive-software-framework" target="_blank" rel="noopener">Repository</a>
+          <div class="manifest">
+            <div>
+              <span class="k">My part</span>
+              <span class="v">Core files of the shared knowledgebase the team's AI agents worked from,
+              and the final review.</span>
+            </div>
           </div>
-        </article>
-
-        <article class="project">
-          <p class="tag">Teaching · Writing</p>
-          <div class="p-head">
-            <h3>Technical Blog</h3>
-            <span class="p-sub">State-space modeling &amp; optimization</span>
-          </div>
-          <p class="p-desc">
-            Long-form teaching posts for first-years. The flagship arc models tic-tac-toe's state
-            space and shrinks it from <strong>19,683 boards to 304</strong> by exploiting symmetry —
-            measured one optimization at a time.
-          </p>
           <div class="p-links">
-            <a href="https://quantum-codes.github.io/blog/" target="_blank" rel="noopener">Read the blog</a>
+            <a href="https://github.com/Quantum-Codes/adaptive-software-framework" target="_blank" rel="noopener">Repository ↗</a>
           </div>
         </article>
 
@@ -883,10 +921,10 @@ footer a:hover{color:#fff}
     </div>
 
     <div class="footnotes reveal">
-      <p class="tag">Also maintained</p>
+      <h3 class="tag">Also built</h3>
       <ul>
-        <li><b>saaranshbot</b> — a paid Discord automation bot, built for a client and kept running in production.</li>
-        <li><b>SolarTracker</b> — a sun-tracking rig: hand-written firmware, serial plotting, and 3D-printed parts I CAD-modeled myself.</li>
+        <li><b>saaranshbot:</b> a paid Discord automation bot for a client.</li>
+        <li><b><a href="https://github.com/Quantum-Codes/SolarTracker" target="_blank" rel="noopener">SolarTracker</a>:</b> a sun-tracking rig with my own firmware and 3D-printed parts I modelled.</li>
       </ul>
     </div>
 
@@ -898,24 +936,24 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <div class="sec-head reveal">
       <p class="tag"><span class="dot">04</span> Skills</p>
-      <h2>The toolbox.</h2>
+      <h2>What I work with.</h2>
     </div>
     <div class="skills-grid reveal">
       <div class="skill-col">
         <h3>Languages</h3>
-        <ul><li>Python</li><li>C / C++</li><li>MySQL</li></ul>
+        <ul><li>Python</li><li>C / C++</li><li>SQL</li></ul>
       </div>
       <div class="skill-col">
-        <h3>Backend &amp; systems</h3>
-        <ul><li>FastAPI · Flask</li><li>Kafka · Debezium</li><li>Pathway</li><li>Docker</li><li>PostgreSQL</li><li>Linux</li></ul>
+        <h3>Backend &amp; data</h3>
+        <ul><li>FastAPI</li><li>Kafka</li><li>Debezium</li><li>Pathway</li><li>PostgreSQL</li><li>MySQL</li></ul>
       </div>
       <div class="skill-col">
         <h3>Applied AI</h3>
-        <ul><li>RAG</li><li>LLM inference</li><li>Llamacpp · Ollama</li><li>ChromaDB</li><li>Multi-agent orchestration</li></ul>
+        <ul><li>RAG</li><li>ChromaDB</li><li>llama.cpp</li><li>Ollama</li><li>AI coding agents</li><li>LLM benchmarking</li></ul>
       </div>
       <div class="skill-col">
         <h3>Tools</h3>
-        <ul><li>Git</li><li>GCP</li><li>BeautifulSoup</li></ul>
+        <ul><li>Docker</li><li>Linux</li><li>Git</li><li>GCP</li><li>BeautifulSoup</li></ul>
       </div>
     </div>
   </div>
@@ -925,15 +963,14 @@ footer a:hover{color:#fff}
 <section class="roles" id="roles">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="tag"><span class="dot">05</span> Leadership &amp; education</p>
-      <h2>On campus.</h2>
+      <p class="tag"><span class="dot">05</span> Campus</p>
+      <h2>Roles and education.</h2>
     </div>
     <div class="roles-grid reveal">
       <ul>
-        <li><b>Deputy Head — Digital Wizards</b><span>Coding Club, IIT Tirupati</span></li>
-        <li><b>Deputy Head — GDG on Campus</b><span>IIT Tirupati</span></li>
-        <li><b>Core Member — Sigma Squad</b><span>AI/ML Club, IIT Tirupati</span></li>
-        <li><b>Contingent Member</b><span>Inter IIT Tech Meet 14.0</span></li>
+        <li><b>Mentor, Digital Wizards<small>Coding club. Previously Deputy Head.</small></b><span>Feb 2026 – Present</span></li>
+        <li><b>Deputy Head, GDG on Campus</b><span>Sep 2025 – Jul 2026</span></li>
+        <li><b>Core Member, Sigma Squad<small>AI/ML club</small></b><span>Jun 2025 – Jul 2026</span></li>
       </ul>
       <div class="edu">
         <p class="tag">Education</p>
@@ -949,16 +986,16 @@ footer a:hover{color:#fff}
 <section class="contact" id="contact">
   <div class="wrap">
     <p class="tag"><span class="dot">06</span> Contact</p>
-    <h2>Let's talk.</h2>
+    <h2>Get in touch.</h2>
     <p>
-      Looking to be hired for a Summer 2027 internship — backend, platform, or applied-AI / agentic roles.
-      The fastest way to reach me is email.
+      I'm happy to talk about backend systems, applied AI, or anything on this page.
+      Email is the fastest way to reach me.
     </p>
     <div class="contact-cta">
-      <a class="btn btn-solid" href="mailto:cs24b056@iittp.ac.in">cs24b056@iittp.ac.in</a>
+      <a class="btn btn-solid btn-mail" href="mailto:cs24b056@iittp.ac.in">cs24b056@iittp.ac.in</a>
       <a class="btn" href="https://github.com/Quantum-Codes" target="_blank" rel="noopener">GitHub ↗</a>
       <a class="btn" href="https://www.linkedin.com/in/-ankit-sinha" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="btn" href="https://drive.google.com/file/d/1_g8Rqu2Nm35WOHWZbfrxBNhBHPG2LHpQ/view?usp=drive_link" target="_blank" rel="noopener">Résumé</a>
+      <a class="btn" href="https://drive.google.com/file/d/1_g8Rqu2Nm35WOHWZbfrxBNhBHPG2LHpQ/view?usp=drive_link" target="_blank" rel="noopener">Résumé ↗</a>
     </div>
   </div>
 </section>
