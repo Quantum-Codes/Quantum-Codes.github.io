@@ -72,7 +72,7 @@ footer{border-top:1px solid #C7D1D1;padding:1.5rem 0 2.5rem;font-size:.8rem}
 <body>
 <nav aria-label="Site"><div class="wrap"><a href="/">Ankit Sinha</a><a href="/#work">All projects</a></div></nav>
 <main><div class="wrap">
-<p class="mono">Oct–Dec 2025, Inter IIT Tech Meet 14.0</p>
+<p class="mono">Team of 8, Oct–Dec 2025, Inter IIT Tech Meet 14.0</p>
 <h1>Vigil360</h1>
 <p class="lede">Live KYC and fraud monitoring. It reads customer KYC forms and keeps checking those customers against sanctions lists and news. KYC form processing went from two days to about three minutes.</p>
 <figure><img src="/assets/vigil360-timeline.webp" width="1175" height="695" alt="A customer timeline in Vigil360: a suspicious $8,500 transaction, then two fraud alerts, then the account being suspended."><figcaption>A flagged customer's timeline, newest first, with sample data. Teammates built this interface.</figcaption></figure>
@@ -83,11 +83,11 @@ footer{border-top:1px solid #C7D1D1;padding:1.5rem 0 2.5rem;font-size:.8rem}
 <p>Teammates built the modules, the risk model and the dashboard.</p>
 <h2>What it checks</h2>
 <ul>
-<li>Sanctions lists, through OpenSanctions and OFAC data.</li>
-<li>News about the customer, with low-reputation sources filtered out.</li>
+<li>Sanctions lists, through OpenSanctions. An AI agent can also look up OFAC for riskier transactions.</li>
+<li>News about the customer. A source's reputation is one input to how credible a story is judged to be.</li>
 <li>Patterns in the customer's transactions.</li>
 </ul>
-<p>The checks keep running after a customer signs up, so the risk score changes as new information arrives.</p>
+<p>News searches repeat after a customer signs up, every 10 minutes to two hours.</p>
 <h2>Built with</h2>
 <p>Pathway, Apache Kafka, Debezium, PostgreSQL and Docker for the pipeline, with FastAPI and Next.js for the app.</p>
 <h2>Links</h2>
