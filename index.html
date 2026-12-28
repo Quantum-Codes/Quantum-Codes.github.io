@@ -668,7 +668,7 @@ footer a:hover{color:#fff}
           </div>
         </article>
 
-        <article class="project" id="vigil360">
+        <article class="project featured" id="vigil360">
           <p class="tag">Team of 7 · Oct–Dec 2025</p>
           <div class="p-head">
             <h4>Vigil360</h4>
@@ -1056,11 +1056,11 @@ footer a:hover{color:#fff}
   var remPx=parseFloat(getComputedStyle(document.documentElement).fontSize)||16;
   var firstRun=true;
 
-  var segs=[].map.call(document.querySelectorAll('#work .cards'),function(el,i){
+  var segs=[].map.call(document.querySelectorAll('#work .cards'),function(el){
     var fill=document.createElement('div');fill.className='trail-fill';
     var dot=document.createElement('div');dot.className='trail-dot';
     el.appendChild(fill);el.appendChild(dot);
-    return {el:el,fill:fill,dot:dot,first:i===0,
+    return {el:el,fill:fill,dot:dot,
       projects:[].filter.call(el.children,function(c){return c.classList.contains('project');}),
       top:0,h:1,nodes:[]};
   });
@@ -1079,8 +1079,13 @@ footer a:hover{color:#fff}
       s.top=r.top+window.pageYOffset;
       s.h=Math.max(s.el.offsetHeight,1);
       s.nodes=s.projects.map(nodeOffset);
-      if(s.first && s.nodes.length>1){
-        var n1=(s.nodes[0]/s.h)*100, n2=(s.nodes[1]/s.h)*100;
+      // gold down to the last featured project, then blending to blue at the next one
+      var last=-1;
+      s.projects.forEach(function(p,j){ if(p.classList.contains('featured')) last=j; });
+      s.goldEnd=last<0?null:s.nodes[last];
+      s.blueStart=last+1<s.nodes.length?s.nodes[last+1]:s.h;
+      if(s.goldEnd!==null){
+        var n1=(s.goldEnd/s.h)*100, n2=(s.blueStart/s.h)*100;
         s.fill.style.background='linear-gradient(180deg,'+rgb(GOLD)+' 0%,'+rgb(GOLD)+' '+n1.toFixed(2)+'%,'+rgb(BLUE)+' '+n2.toFixed(2)+'%,'+rgb(BLUE)+' 100%)';
       } else {
         s.fill.style.background=rgb(BLUE);
@@ -1108,9 +1113,9 @@ footer a:hover{color:#fff}
         s.dot.style.opacity='1';
         s.dot.style.top=(yPx-5)+'px';
         var c=BLUE;
-        if(s.first&&s.nodes.length>1){
-          if(yPx<=s.nodes[0]) c=GOLD;
-          else if(yPx<s.nodes[1]) c=lerp(GOLD,BLUE,(yPx-s.nodes[0])/(s.nodes[1]-s.nodes[0]));
+        if(s.goldEnd!==null){
+          if(yPx<=s.goldEnd) c=GOLD;
+          else if(yPx<s.blueStart) c=lerp(GOLD,BLUE,(yPx-s.goldEnd)/(s.blueStart-s.goldEnd));
         }
         s.dot.style.background=rgb(c);
         s.dot.style.boxShadow='0 0 0 3px var(--paper),0 0 12px 2px rgba('+c[0]+','+c[1]+','+c[2]+',.45)';
