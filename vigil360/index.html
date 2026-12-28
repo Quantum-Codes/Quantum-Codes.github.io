@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vigil360: live KYC and fraud pipeline, Inter IIT 14.0 | Ankit Sinha</title>
+<meta name="description" content="Vigil360 is a live KYC and fraud-monitoring pipeline built with Pathway, Kafka and Debezium. Tied 5th on the Pathway problem at Inter IIT Tech Meet 14.0. Pipeline architecture and integration: Ankit Sinha.">
+<link rel="canonical" href="https://quantum-codes.github.io/vigil360/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ankit Sinha">
+<meta property="og:title" content="Vigil360: live KYC and fraud pipeline, Inter IIT 14.0 | Ankit Sinha">
+<meta property="og:description" content="Vigil360 is a live KYC and fraud-monitoring pipeline built with Pathway, Kafka and Debezium. Tied 5th on the Pathway problem at Inter IIT Tech Meet 14.0. Pipeline architecture and integration: Ankit Sinha.">
+<meta property="og:url" content="https://quantum-codes.github.io/vigil360/">
+<meta property="og:image" content="https://quantum-codes.github.io/assets/vigil360-timeline.jpg">
+<meta property="og:image:width" content="1175">
+<meta property="og:image:height" content="695">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareSourceCode",
+ "name": "Vigil360",
+ "url": "https://quantum-codes.github.io/vigil360/",
+ "description": "Vigil360 is a live KYC and fraud-monitoring pipeline built with Pathway, Kafka and Debezium. Tied 5th on the Pathway problem at Inter IIT Tech Meet 14.0. Pipeline architecture and integration: Ankit Sinha.",
+ "codeRepository": "https://github.com/Quantum-Codes/Pathway-InterIIT-14",
+ "contributor": {
+  "@type": "Person",
+  "@id": "https://quantum-codes.github.io/#ankit",
+  "name": "Ankit Sinha",
+  "alternateName": "Quantum-Codes",
+  "url": "https://quantum-codes.github.io/",
+  "description": "Third-year Computer Science student at IIT Tirupati who builds backend systems and applied-AI tools.",
+  "affiliation": {
+   "@type": "CollegeOrUniversity",
+   "name": "Indian Institute of Technology Tirupati"
+  },
+  "sameAs": [
+   "https://github.com/Quantum-Codes",
+   "https://www.linkedin.com/in/-ankit-sinha"
+  ]
+ }
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%231E40D8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Archivo',system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:430;background:#EFF2F1;color:#0C1417;line-height:1.65}
+.wrap{max-width:760px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2rem)}
+.mono,nav a,footer,figcaption+.x{font-family:'Spline Sans Mono',ui-monospace,Consolas,monospace}
+nav{border-bottom:1px solid #DCE3E2}
+nav .wrap{display:flex;justify-content:space-between;gap:1rem;padding-top:.5rem;padding-bottom:.5rem}
+nav a{font-size:.8rem;text-decoration:none;padding:.6rem 0}
+nav a:first-child{font-weight:600}
+main{padding:clamp(2.5rem,7vh,4.5rem) 0}
+.mono{font-size:.76rem;color:#46555B}
+h1{font-stretch:118%;font-weight:800;font-size:clamp(2.4rem,8vw,4rem);line-height:1;letter-spacing:-.02em;margin:.7rem 0 .8rem}
+.lede{font-size:1.15rem;color:#46555B}
+h2{font-stretch:112%;font-weight:740;font-size:1.4rem;line-height:1.2;margin:2.6rem 0 .7rem}
+main p+p{margin-top:.9rem}
+ul{padding-left:1.2rem}li{margin:.45rem 0}
+figure{margin:2rem 0}img{display:block;width:100%;height:auto;border:1px solid #C7D1D1}
+figcaption{font-size:.9rem;color:#46555B;margin-top:.6rem}
+a{color:inherit;text-decoration-color:#1E40D8;text-underline-offset:3px}a:hover{color:#1E40D8}
+a:focus-visible{outline:2.5px solid #1E40D8;outline-offset:3px}
+footer{border-top:1px solid #C7D1D1;padding:1.5rem 0 2.5rem;font-size:.8rem}
+</style>
+</head>
+<body>
+<nav aria-label="Site"><div class="wrap"><a href="/">Ankit Sinha</a><a href="/#work">All projects</a></div></nav>
+<main><div class="wrap">
+<p class="mono">Oct–Dec 2025, Inter IIT Tech Meet 14.0</p>
+<h1>Vigil360</h1>
+<p class="lede">Live KYC and fraud monitoring. It reads customer KYC forms and keeps checking those customers against sanctions lists and news. KYC form processing went from two days to about three minutes.</p>
+<figure><img src="/assets/vigil360-timeline.webp" width="1175" height="695" alt="A customer timeline in Vigil360: a suspicious $8,500 transaction, then two fraud alerts, then the account being suspended."><figcaption>A flagged customer's timeline, newest first, with sample data. Teammates built this interface.</figcaption></figure>
+<h2>Result</h2>
+<p>Tied 5th on the Pathway problem at Inter IIT Tech Meet 14.0, IIT Patna, for IIT Tirupati.</p>
+<h2>My part</h2>
+<p>Pipeline architecture and integration. I set up the Kafka, Debezium and PostgreSQL backbone, defined how three risk-checking modules should plug in, and combined them into one Pathway pipeline.</p>
+<p>Teammates built the modules, the risk model and the dashboard.</p>
+<h2>What it checks</h2>
+<ul>
+<li>Sanctions lists, through OpenSanctions and OFAC data.</li>
+<li>News about the customer, with low-reputation sources filtered out.</li>
+<li>Patterns in the customer's transactions.</li>
+</ul>
+<p>The checks keep running after a customer signs up, so the risk score changes as new information arrives.</p>
+<h2>Built with</h2>
+<p>Pathway, Apache Kafka, Debezium, PostgreSQL and Docker for the pipeline, with FastAPI and Next.js for the app.</p>
+<h2>Links</h2>
+<ul><li><a href="https://github.com/Quantum-Codes/Pathway-InterIIT-14">Vigil360 on GitHub</a></li><li><a href="https://github.com/Quantum-Codes/Pathway-InterIIT-14/blob/HEAD/architecture.png">Architecture diagram</a></li></ul>
+</div></main>
+<footer><div class="wrap">By <a href="/">Ankit Sinha</a>, IIT Tirupati</div></footer>
+</body>
+</html>
